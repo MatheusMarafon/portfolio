@@ -63,6 +63,7 @@ describe('links de contato', () => {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
     const { container } = render(<App />);
     const icon = container.querySelector(`#top a[href="mailto:${profile.email}"]`);
+    icon.addEventListener('click', (e) => e.preventDefault()); // jsdom não navega para mailto:
     fireEvent.click(icon);
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(profile.email));
     await waitFor(() => expect(screen.getAllByText('E-mail copiado').length).toBeGreaterThan(0));
