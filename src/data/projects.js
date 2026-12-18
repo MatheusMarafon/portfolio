@@ -1,5 +1,5 @@
 // Campos opcionais (contribution, result, image) ficam null quando não há informação
-// confirmada. O componente só renderiza o que existir. Ver PENDENCIAS.md.
+// confirmada. O componente só renderiza o que existir. Os cards são só texto e tags (sem prints).
 
 export const featuredProjects = [
   {
@@ -10,31 +10,31 @@ export const featuredProjects = [
     contribution: 'Design de UI/UX e front-end das interfaces web e mobile.',
     stack: ['Python', 'JavaScript', 'PostgreSQL'], // TODO(pendência): confirmar stack final (FastAPI/Django? React Native?)
     result: null, // TODO(pendência)
-    image: null, // TODO(pendência): print da aplicação
+    image: null,
     repo: 'https://github.com/MatheusMarafon/VeTech',
     live: null,
   },
   {
     id: 'petconnect',
     title: 'PetConnect',
-    kind: 'Aplicação web',
+    kind: 'Projeto próprio · aplicação web',
     problem: 'Plataforma de passeios para pets, com agendamento, avaliações e mensagens.',
-    contribution: null, // TODO(pendência)
+    contribution: 'Projeto próprio: idealizei e desenvolvi a aplicação, do agendamento de passeios às avaliações e à troca de mensagens.',
     stack: ['TypeScript', 'Python', 'Docker'],
-    result: null, // TODO(pendência)
-    image: null, // TODO(pendência)
+    result: null,
+    image: null,
     repo: 'https://github.com/MatheusMarafon/PetConnect',
     live: 'https://pet-connect-nu.vercel.app',
   },
   {
     id: 'mapa-mental-ia',
     title: 'Mapa Mental IA',
-    kind: 'Ferramenta de estudo',
+    kind: 'Projeto próprio · ferramenta de estudo',
     problem: 'Gera mapas mentais visuais a partir de um texto, usando a API do Gemini.',
-    contribution: null, // TODO(pendência)
+    contribution: 'Projeto próprio: idealizei e desenvolvi a ferramenta, incluindo a integração com a API do Gemini que transforma o texto em mapa mental.',
     stack: ['JavaScript', 'Gemini API'],
-    result: null, // TODO(pendência)
-    image: null, // TODO(pendência)
+    result: null,
+    image: null,
     repo: 'https://github.com/MatheusMarafon/mapa-mental-ia',
     live: 'https://mapa-mental-ia.vercel.app',
   },
@@ -54,21 +54,5 @@ export const otherProjects = [
     summary: 'Estudo prático de pipelines ETL, modelagem, orquestração e nuvem.',
     stack: ['Python', 'Jupyter'],
     repo: 'https://github.com/MatheusMarafon/data-engineering-roadmap',
-  },
-  {
-    id: 'bot-ccee',
-    title: 'Bot de coleta CCEE',
-    summary: 'Automação que coleta dados públicos do setor elétrico.',
-    stack: ['Python', 'Selenium'],
-    demo: 'demo_ccee.html', // demonstração simulada
-    repo: null, // TODO(pendência): repositório retorna 404 (privado ou renomeado)
-  },
-  {
-    id: 'extrator-faturas',
-    title: 'Extrator de faturas em PDF',
-    summary: 'Lê faturas em PDF não estruturadas e converte os dados para Excel ou banco.',
-    stack: ['Python', 'Regex'],
-    demo: 'demo_fatura.html',
-    repo: null, // TODO(pendência): repositório retorna 404
   },
 ];

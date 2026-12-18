@@ -47,5 +47,3 @@ Cores e fontes ficam em `tailwind.config.js` (`bg`, `surface`, `fg`, `muted`, `a
 - **Idioma:** apenas pt-BR. A versão bilíngue (pt/en) está no histórico do git.
 - **Modo claro:** não implementado de propósito; a identidade é escura.
 - **CI:** GitHub Actions roda testes e build a cada push e PR.
-
-As páginas `public/demo_*.html` são demonstrações simuladas.

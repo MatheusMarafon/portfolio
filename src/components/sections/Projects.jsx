@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Github } from 'lucide-react';
+import { Github } from 'lucide-react';
 import Section from '../ui/Section';
 import Card from '../ui/Card';
 import Tag from '../ui/Tag';
@@ -23,11 +23,6 @@ const Projects = () => (
               {p.stack.map((s) => <li key={s}><Tag>{s}</Tag></li>)}
             </ul>
             <div className="mt-auto flex flex-wrap gap-x-5 gap-y-1 pt-4 text-sm font-medium">
-              {p.demo && (
-                <a href={`${import.meta.env.BASE_URL}${p.demo}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-accent hover:text-sky">
-                  Demonstração simulada <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              )}
               {p.repo && (
                 <a href={p.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted hover:text-fg">
                   <Github size={14} aria-hidden="true" /> Código
