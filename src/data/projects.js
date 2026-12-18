@@ -71,26 +71,4 @@ export const otherProjects = [
     demo: 'demo_fatura.html',
     repo: null, // TODO(pendência): repositório retorna 404
   },
-  {
-    id: 'vba',
-    title: 'Automação em VBA',
-    summary: 'Scripts para manutenção, backup e otimização de bancos MS Access.',
-    stack: ['VBA', 'SQL'],
-    demo: 'demo_vba.html',
-    repo: 'https://github.com/MatheusMarafon/automacao-vba',
-  },
-  {
-    id: 'app-estudos',
-    title: 'App de estudos',
-    summary: 'Aplicação que cria flashcards a partir do desempenho do aluno.',
-    stack: ['Django'],
-    repo: 'https://github.com/MatheusMarafon/projeto-estudo',
-  },
-  {
-    id: 'gestao-leads',
-    title: 'Gestão de leads',
-    summary: 'Landing page com simulador de custos para captação de leads.',
-    stack: ['JavaScript'],
-    repo: 'https://github.com/MatheusMarafon/sistema-gestao-port',
-  },
 ];
