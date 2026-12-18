@@ -4,13 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        'neon-blue': '#00f3ff',
-        'neon-purple': '#bd00ff',
-        'deep-space': '#050505',
+        ink: '#0a0f14',
+        paper: '#e8eef2',
+        muted: '#8b99a6',
+        accent: '#34d399',   // verde
+        sky: '#38bdf8',      // azul
+        line: 'rgb(255 255 255 / 0.1)',
       },
-      animation: {
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      }
+      fontFamily: {
+        display: ['Fraunces', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
     },
   },
   plugins: [],

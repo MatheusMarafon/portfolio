@@ -58,7 +58,7 @@ const Terminal = ({ isOpen, onClose }) => {
 
     else if (cmd === 'print(about)') {
         newHistory.push({ type: 'response', content: "Matheus Marafon, 23 anos." });
-        newHistory.push({ type: 'response', content: "Engenheiro de Software focado em resolver problemas reais." });
+        newHistory.push({ type: 'response', content: "Desenvolvedor Full Stack (estagiário desde mai/2025; Júnior CLT em 2027) focado em resolver problemas reais." });
         newHistory.push({ type: 'response', content: "Foco principal em Python, Automação e Dados." });
     }
 
@@ -70,7 +70,7 @@ const Terminal = ({ isOpen, onClose }) => {
         newHistory.push({ type: 'warning', content: "Resolving dependency 'curriculo.pdf'..." });
         newHistory.push({ type: 'success', content: "Download started." });
         const link = document.createElement('a');
-        link.href = '/assets/curriculo.pdf';
+        link.href = `${import.meta.env.BASE_URL}assets/curriculo-matheus-marafon.pdf`;
         link.download = 'Curriculo_Matheus_Marafon.pdf';
         document.body.appendChild(link);
         link.click();

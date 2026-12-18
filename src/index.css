@@ -2,40 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: dark;
-}
+:root { color-scheme: dark; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 
 body {
-  background-color: #050505;
-  color: #ffffff;
+  background-color: #0a0f14;
+  color: #e8eef2;
+  font-family: 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
-  font-family: 'Inter', sans-serif;
 }
 
-/* Scrollbar Invisível mas funcional */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 10px;
-}
+::selection { background: #34d399; color: #0a0f14; }
 
-/* Glassmorphism Premium */
-.glass-panel {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-}
+:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; border-radius: 2px; }
 
 .text-gradient {
-    background: linear-gradient(to right, #00f3ff, #bd00ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-primary {
+  background: #34d399;
+  color: #0a0f14;
+  transition: background-color .2s;
+}
+.btn-primary:hover { background: #38bdf8; }
+
+/* Card simples: só a borda reage */
+.spot {
+  background: rgb(255 255 255 / .02);
+  border: 1px solid rgb(255 255 255 / .08);
+  transition: border-color .2s, background-color .2s;
+}
+.spot:hover { border-color: rgb(56 189 248 / .5); background: rgb(255 255 255 / .04); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.reveal { animation: rise .7s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { animation: none; }
+}
+
+/* Campos preenchidos automaticamente pelo navegador mantêm o fundo transparente */
+input:-webkit-autofill, textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #0a0f14 inset;
+  -webkit-text-fill-color: #e8eef2;
+}
+
+/* Campos preenchidos automaticamente pelo navegador mantêm o fundo transparente */
+input:-webkit-autofill, textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #0a0f14 inset;
+  -webkit-text-fill-color: #e8eef2;
 }

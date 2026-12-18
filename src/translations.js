@@ -6,8 +6,8 @@ export const translations = {
       contact: "Contato"
     },
     hero: {
-      badge: "Disponível para novos projetos",
-      role: "Engenheiro de Software",
+      badge: "Estagiário Full Stack · Júnior CLT em 2027",
+      role: "Desenvolvedor Full Stack",
       roles: [
         'Desenvolvedor Python & SQL', 
         'Automação de Processos', 
@@ -15,12 +15,15 @@ export const translations = {
         'Engenharia de Software'
       ],
       stats: {
-        exp_value: "1 Ano",
+        exp_value: "Desde mai/2025",
         exp_label: "Exp. Profissional",
         edu_value: "4º Ano",
         edu_label: "Eng. de Software",
         cv_btn: "Baixar Currículo PDF"
       },
+      intro: "Estagiário Desenvolvedor Full Stack desde maio de 2025, no setor de energia, e estudante de Engenharia de Software na PUC-Campinas. Em 2027 começo como Desenvolvedor Full Stack Júnior (CLT). Construo front, back e automações com Python, SQL e JavaScript.",
+      cta_cv: "Baixar currículo",
+      stack_label: "Stack",
       greeting: "Olá, eu sou",
       name: "Matheus Marafon",
       description: "Especialista em criar soluções automatizadas e interfaces modernas. Transformo processos complexos em código eficiente.",
@@ -35,9 +38,14 @@ export const translations = {
       skills_title: "Tech Stack"
     },
     education: {
-      badge: "Formação & Estudos",
+      badge: "Projetos de Estudo",
       title: "Trajetória Técnica",
       subtitle: "Foco total em Engenharia de Dados e BI através de projetos práticos e roadmaps especializados.",
+      certificates_title: "Certificados",
+      certificates: [
+        { course: "Como implementar a LGPD: bases, mecanismos e processos", institution: "Escola Virtual de Governo", hours: "25h", year: "2026" },
+        { course: "Atuação do Encarregado na LGPD: a função de orientar", institution: "Escola Virtual de Governo", hours: "15h", year: "2026" }
+      ],
       academic: [
         {
           course: "Data Engineering Roadmap",
@@ -69,13 +77,13 @@ export const translations = {
         },
         {
           title: "Engenharia de Dados",
-          status: "progress",
+          status: "completed",
           description: "Pipelines ETL e APIs.",
           stack: ["ETL", "APIs", "Web Scraping"]
         },
         {
           title: "Business Intelligence",
-          status: "progress",
+          status: "completed",
           description: "Dashboards e Storytelling.",
           stack: ["Power BI", "Streamlit"]
         },
@@ -92,9 +100,16 @@ export const translations = {
       title_highlight: "Jornada",
       items: [
         {
-          year: "2025",
-          title: "Experiência Profissional",
-          subtitle: "Estágio em Automação & Web",
+          year: "2027",
+          title: "Desenvolvedor Full Stack Júnior",
+          subtitle: "Início como CLT",
+          description: "Passo de estagiário a desenvolvedor full stack júnior, em regime CLT.",
+          upcoming: true
+        },
+        {
+          year: "2025 →",
+          title: "Estagiário Desenvolvedor Full Stack",
+          subtitle: "Desde maio de 2025 · Setor de energia",
           description: "Atuação direta resolvendo problemas reais de negócio. Automação de processos com Python/VBA e criação de ferramentas Web, economizando horas manuais da equipe."
         },
         {
@@ -128,7 +143,7 @@ export const translations = {
       title_highlight: "Completo",
       subtitle: "Automações, Sistemas Web e Inovações com IA.",
       btn_repo: "Repositório",
-      btn_demo: "Ver Demo",      
+      btn_demo: "Ver Demo (simulada)",      
       btn_live: "Ver Online",    
       items: [
         {
@@ -223,7 +238,7 @@ export const translations = {
       ],
       answers: {
         python: "O Matheus utiliza Python e SQL como ferramentas principais para resolver problemas complexos, seja automatizando processos manuais ou criando sistemas web robustos.",
-        auto: "Com 1 ano de experiência no setor de energia, ele cria automações que economizam centenas de horas, integrando Python, VBA e bancos de dados.",
+        auto: "Estagiário full stack desde maio de 2025 no setor de energia (e Júnior CLT a partir de 2027), ele cria automações que economizam centenas de horas, integrando Python, VBA e bancos de dados.",
         contact: "A forma mais rápida é pelo formulário de contato abaixo ou enviando um e-mail direto para marafonmatheus1@gmail.com.",
         tcc: "O VeTech é um ecossistema completo (Web & Mobile) para clínicas veterinárias. Ele utiliza FastAPI no backend, React Native no mobile e IA (Gemini API) para diagnósticos."
       },
@@ -233,8 +248,8 @@ export const translations = {
   en: {
     header: { about: "About", projects: "Projects", contact: "Contact" },
     hero: {
-      badge: "Available for new projects",
-      role: "Software Engineer",
+      badge: "Full Stack Intern · Junior (full-time) in 2027",
+      role: "Full Stack Developer",
       roles: [
         'Python & SQL Developer', 
         'Process Automation', 
@@ -242,12 +257,15 @@ export const translations = {
         'Software Engineering'
       ],
       stats: {
-        exp_value: "1 Year",
+        exp_value: "Since May 2025",
         exp_label: "Prof. Experience",
         edu_value: "4th Year",
         edu_label: "Soft. Engineering",
         cv_btn: "Download Resume PDF"
       },
+      intro: "Full Stack Developer intern since May 2025 in the energy sector, and Software Engineering student at PUC-Campinas. In 2027 I start as a Junior Full Stack Developer (full-time). I build front end, back end and automations with Python, SQL and JavaScript.",
+      cta_cv: "Download CV",
+      stack_label: "Stack",
       greeting: "Hi, I am",
       name: "Matheus Marafon",
       description: "Specialist in automated solutions and modern interfaces. I transform complex processes into efficient code.",
@@ -262,9 +280,14 @@ export const translations = {
       skills_title: "Tech Stack"
     },
     education: {
-      badge: "Education & Studies",
+      badge: "Study Projects",
       title: "Technical Path",
       subtitle: "Focused on Data Engineering and BI through practical projects.",
+      certificates_title: "Certificates",
+      certificates: [
+        { course: "Implementing the LGPD (Brazilian data protection law): legal bases, mechanisms and processes", institution: "Escola Virtual de Governo", hours: "25h", year: "2026" },
+        { course: "The Data Protection Officer under the LGPD: the role of guiding", institution: "Escola Virtual de Governo", hours: "15h", year: "2026" }
+      ],
       academic: [
         {
           course: "Data Engineering Roadmap",
@@ -284,8 +307,8 @@ export const translations = {
       roadmap: [
         { title: "Fundamentals: Python", status: "completed", description: "Automation & Logic.", stack: ["Python", "Git"] },
         { title: "SQL & Modeling", status: "completed", description: "Advanced Data Manipulation.", stack: ["PostgreSQL", "Pandas"] },
-        { title: "Data Engineering", status: "progress", description: "ETL Pipelines & APIs.", stack: ["ETL", "APIs"] },
-        { title: "Business Intelligence", status: "progress", description: "Dashboards & Storytelling.", stack: ["Power BI", "Streamlit"] },
+        { title: "Data Engineering", status: "completed", description: "ETL Pipelines & APIs.", stack: ["ETL", "APIs"] },
+        { title: "Business Intelligence", status: "completed", description: "Dashboards & Storytelling.", stack: ["Power BI", "Streamlit"] },
         { title: "Cloud & Big Data", status: "future", description: "Cloud Scalability.", stack: ["AWS", "Data Lake"] }
       ]
     },
@@ -294,9 +317,16 @@ export const translations = {
       title_highlight: "Journey",
       items: [
         {
-          year: "2025",
-          title: "Professional Experience",
-          subtitle: "Automation & Web Internship",
+          year: "2027",
+          title: "Junior Full Stack Developer",
+          subtitle: "Starting full-time",
+          description: "Moving from intern to junior full stack developer, as a full-time employee.",
+          upcoming: true
+        },
+        {
+          year: "2025 →",
+          title: "Full Stack Developer Intern",
+          subtitle: "Since May 2025 · Energy sector",
           description: "Solving real business problems. Process automation with Python/VBA and Web tools, saving hours of manual work."
         },
         {
@@ -330,7 +360,7 @@ export const translations = {
       title_highlight: "Portfolio",
       subtitle: "Automations, Web Systems, and AI Innovations.",
       btn_repo: "Repository",
-      btn_demo: "View Demo",
+      btn_demo: "View Demo (simulated)",
       btn_live: "Visit Site",
       items: [
         {
@@ -425,7 +455,7 @@ export const translations = {
       ],
       answers: {
         python: "Matheus uses Python and SQL as his main tools to solve complex problems, whether automating manual processes or building robust web systems.",
-        auto: "With 1 year of experience in the energy sector, he creates automations that save hundreds of hours, integrating Python, VBA, and databases.",
+        auto: "A full stack intern since May 2025 in the energy sector (and a full-time Junior from 2027), he creates automations that save hundreds of hours, integrating Python, VBA, and databases.",
         contact: "The fastest way is through the contact form below or by sending an email directly to marafonmatheus1@gmail.com.",
         tcc: "VeTech is a complete ecosystem (Web & Mobile) for veterinary clinics. It uses FastAPI on the backend, React Native on mobile, and AI for diagnostics."
       },

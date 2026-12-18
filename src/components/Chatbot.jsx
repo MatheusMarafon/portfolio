@@ -48,11 +48,10 @@ const Chatbot = () => {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-8 right-6 z-50 p-4 rounded-full bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.5)] border border-white/20 ${isOpen ? 'hidden' : 'block'}`}
+        aria-label="Chat"
+        className={`fixed bottom-8 right-6 z-50 p-4 rounded-full bg-accent text-ink shadow-lg shadow-black/40 hover:bg-sky transition-colors ${isOpen ? 'hidden' : 'block'}`}
       >
-        <MessageSquare size={24} fill="currentColor" />
-        {/* Notificaçãozinha vermelha pra chamar atenção */}
-        <span className="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-[#0a0a0a]"></span>
+        <MessageSquare size={24} />
       </motion.button>
 
       {/* JANELA DO CHAT */}
@@ -62,56 +61,56 @@ const Chatbot = () => {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-8 right-6 z-50 w-80 md:w-96 glass-panel rounded-2xl overflow-hidden flex flex-col h-[500px] shadow-2xl border border-white/10 backdrop-blur-xl bg-[#0a0a0a]/95"
+            className="fixed bottom-8 right-6 z-50 w-80 md:w-96 rounded-xl overflow-hidden flex flex-col h-[500px] shadow-2xl shadow-black/50 border border-white/10 backdrop-blur-xl bg-ink/95"
           >
             {/* --- HEADER PADRÃO (Ícone + Texto) --- */}
-            <div className="bg-gradient-to-r from-blue-900/40 to-black/60 p-4 border-b border-white/10 flex justify-between items-center backdrop-blur-md">
+            <div className="p-4 border-b border-white/10 flex justify-between items-center">
               <div className="flex items-center gap-3">
                 {/* Avatar do Bot (Ícone) */}
-                <div className="p-2.5 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 shadow-lg shadow-blue-500/20">
-                    <Bot size={20} className="text-white" />
+                <div className="p-2.5 rounded-lg bg-accent/15">
+                    <Bot size={20} className="text-accent" />
                 </div>
                 <div>
-                    <span className="font-bold block text-sm text-white tracking-wide">{t.chatbot.header}</span>
-                    <span className="text-[10px] text-green-400 flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> 
+                    <span className="font-bold block text-sm text-paper tracking-wide">{t.chatbot.header}</span>
+                    <span className="text-[10px] text-accent flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-accent"></span> 
                         Online Assistant
                     </span>
                 </div>
               </div>
               
               <button 
-                onClick={() => setIsOpen(false)} 
-                className="text-white/50 hover:text-white transition bg-white/5 rounded-full p-1.5 hover:bg-white/10"
+                onClick={() => setIsOpen(false)} aria-label="Close" 
+                className="text-muted hover:text-paper transition bg-white/5 rounded-full p-1.5 hover:bg-white/10"
               >
                 <X size={18} />
               </button>
             </div>
 
             {/* --- ÁREA DE MENSAGENS --- */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-4 scrollbar-thin scrollbar-thumb-gray-700 bg-black/20">
+            <div className="flex-1 p-4 overflow-y-auto space-y-4">
               {messages.map((msg, idx) => (
                 <div key={idx} className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'} items-end gap-2`}>
                   
                   {/* Ícone pequeno do Bot ao lado da mensagem */}
                   {msg.type === 'bot' && (
                     <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center shrink-0 mb-1">
-                        <Bot size={12} className="text-blue-400" />
+                        <Bot size={12} className="text-sky" />
                     </div>
                   )}
 
                   <div className={`max-w-[80%] p-3 text-xs md:text-sm leading-relaxed shadow-sm ${
                     msg.type === 'user' 
-                      ? 'bg-blue-600 text-white rounded-2xl rounded-br-none' 
-                      : 'bg-white/10 text-gray-200 rounded-2xl rounded-bl-none border border-white/5'
+                      ? 'bg-accent text-ink rounded-2xl rounded-br-none' 
+                      : 'bg-white/5 text-paper rounded-2xl rounded-bl-none border border-white/10'
                   }`}>
                     {msg.text}
                   </div>
 
                   {/* Ícone pequeno do User */}
                   {msg.type === 'user' && (
-                    <div className="w-6 h-6 rounded-full bg-blue-600/20 flex items-center justify-center shrink-0 mb-1">
-                        <User size={12} className="text-blue-400" />
+                    <div className="w-6 h-6 rounded-full bg-accent/15 flex items-center justify-center shrink-0 mb-1">
+                        <User size={12} className="text-sky" />
                     </div>
                   )}
                 </div>
@@ -120,8 +119,8 @@ const Chatbot = () => {
             </div>
 
             {/* --- OPÇÕES (FOOTER) --- */}
-            <div className="p-3 bg-black/60 border-t border-white/5 backdrop-blur-md">
-               <div className="flex items-center gap-2 mb-2 text-xs text-blue-400 font-mono pl-1">
+            <div className="p-3 border-t border-white/10">
+               <div className="flex items-center gap-2 mb-2 text-xs text-sky font-mono pl-1">
                  <Sparkles size={12} />
                  {t.chatbot.input_placeholder}
                </div>
@@ -130,10 +129,10 @@ const Chatbot = () => {
                    <button 
                      key={idx}
                      onClick={() => handleOptionClick(idx)}
-                     className="text-left text-xs px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white transition border border-white/5 hover:border-blue-500/40 active:scale-[0.98] flex items-center justify-between group"
+                     className="text-left text-xs px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-muted hover:text-paper transition border border-white/10 hover:border-sky/50 active:scale-[0.98] flex items-center justify-between group"
                    >
                      {opt}
-                     <span className="opacity-0 group-hover:opacity-100 transition-opacity text-blue-400">→</span>
+                     <span className="opacity-0 group-hover:opacity-100 transition-opacity text-sky">→</span>
                    </button>
                  ))}
                </div>
