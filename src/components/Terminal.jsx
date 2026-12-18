@@ -1,171 +1,126 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Terminal as TerminalIcon, Play, Info } from 'lucide-react';
+import PropTypes from 'prop-types';
 import { motion, AnimatePresence } from 'framer-motion';
+import { profile } from '../data/profile';
+import { skillGroups } from '../data/skills';
+
+const tone = {
+  user: 'text-fg',
+  system: 'text-muted',
+  response: 'text-fg/90',
+  success: 'text-accent',
+  warning: 'text-yellow-300',
+  error: 'text-red-400',
+};
+
+const INTRO = [
+  { type: 'system', content: 'Shell interativo do portfólio.' },
+  { type: 'success', content: 'Comandos disponíveis:' },
+  { type: 'response', content: '  about          quem sou' },
+  { type: 'response', content: '  skills         tecnologias' },
+  { type: 'response', content: '  projects       destaques' },
+  { type: 'response', content: '  cv             baixar currículo' },
+  { type: 'response', content: '  contact        e-mail e GitHub' },
+  { type: 'response', content: '  clear          limpar a tela' },
+];
 
 const Terminal = ({ isOpen, onClose }) => {
   const [input, setInput] = useState('');
-  
-  // MENSAGEM DE BOAS-VINDAS JÁ INCLUÍDA NO INÍCIO
-  const [history, setHistory] = useState([
-    { type: 'system', content: 'Initializing MatheusOS Kernel v1.0.4...' },
-    { type: 'system', content: 'Loading Python 3.12 Environment... Done.' },
-    { type: 'success', content: 'System Ready. Interactive Shell Active.' },
-    { type: 'response', content: '---------------------------------------------------' },
-    { type: 'warning', content: 'AVAILABLE COMMANDS:' },
-    { type: 'response', content: '  > print(about)       # Resumo sobre mim' },
-    { type: 'response', content: '  > print(skills)      # Ver tecnologias' },
-    { type: 'response', content: '  > import cv          # Baixar Curriculo PDF' },
-    { type: 'response', content: '  > send_message("oi") # Enviar email rápido' },
-    { type: 'response', content: '  > clear()            # Limpar tela' },
-    { type: 'response', content: '---------------------------------------------------' },
-  ]);
-  
+  const [history, setHistory] = useState(INTRO);
   const inputRef = useRef(null);
   const bottomRef = useRef(null);
 
   useEffect(() => {
-    if (isOpen && inputRef.current) {
-      setTimeout(() => inputRef.current.focus(), 100);
-    }
+    if (isOpen) setTimeout(() => inputRef.current?.focus(), 100);
   }, [isOpen]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    bottomRef.current?.scrollIntoView({ block: 'end' });
   }, [history]);
 
-  const handleCommand = async (cmd) => {
-    const originalCmd = cmd;
-    cmd = cmd.trim();
-    
-    const newHistory = [...history, { type: 'user', content: originalCmd }];
+  const run = (raw) => {
+    const cmd = raw.trim().toLowerCase();
+    const next = [...history, { type: 'user', content: `$ ${raw}` }];
+    const out = (type, content) => next.push({ type, content });
 
-    // --- COMANDOS ---
-
-    if (cmd === 'help()' || cmd === 'dir()') {
-        newHistory.push({ type: 'warning', content: "Available functions:" });
-        newHistory.push({ type: 'response', content: "  print(about)         # Who am I?" });
-        newHistory.push({ type: 'response', content: "  print(skills)        # Tech stack" });
-        newHistory.push({ type: 'response', content: "  import cv            # Download Resume" });
-        newHistory.push({ type: 'response', content: "  send_message('msg')  # Contact me" });
-        newHistory.push({ type: 'response', content: "  clear()              # Clear screen" });
-    }
-    
-    else if (cmd === 'clear()' || cmd === 'cls') {
+    switch (cmd) {
+      case '':
+        break;
+      case 'help':
+        INTRO.slice(1).forEach((l) => next.push(l));
+        break;
+      case 'clear':
         setHistory([]);
         setInput('');
         return;
+      case 'about':
+        out('response', `${profile.name}: ${profile.role}.`);
+        out('response', profile.status);
+        out('response', profile.location);
+        break;
+      case 'skills':
+        skillGroups.forEach((g) => out('response', `${g.title.padEnd(22)} ${g.items.join(', ')}`));
+        break;
+      case 'projects':
+        out('response', 'VeTech · PetConnect · Mapa Mental IA');
+        out('system', 'Detalhes na seção Projetos da página.');
+        break;
+      case 'cv': {
+        out('success', 'Baixando currículo...');
+        const a = document.createElement('a');
+        a.href = `${import.meta.env.BASE_URL}${profile.cvPath}`;
+        a.download = 'Curriculo_Matheus_Marafon.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        break;
+      }
+      case 'contact':
+        out('response', `E-mail:  ${profile.email}`);
+        out('response', `GitHub:  ${profile.github}`);
+        break;
+      default:
+        out('error', `comando não encontrado: ${cmd}`);
+        out('system', "Digite 'help' para ver os comandos.");
     }
-
-    else if (cmd === 'print(about)') {
-        newHistory.push({ type: 'response', content: "Matheus Marafon, 23 anos." });
-        newHistory.push({ type: 'response', content: "Desenvolvedor Full Stack (estagiário desde mai/2025; Júnior CLT em 2027) focado em resolver problemas reais." });
-        newHistory.push({ type: 'response', content: "Foco principal em Python, Automação e Dados." });
-    }
-
-    else if (cmd === 'print(skills)') {
-        newHistory.push({ type: 'success', content: "['Python', 'SQL', 'Web', 'Git']" });
-    }
-
-    else if (cmd === 'import cv') {
-        newHistory.push({ type: 'warning', content: "Resolving dependency 'curriculo.pdf'..." });
-        newHistory.push({ type: 'success', content: "Download started." });
-        const link = document.createElement('a');
-        link.href = `${import.meta.env.BASE_URL}assets/curriculo-matheus-marafon.pdf`;
-        link.download = 'Curriculo_Matheus_Marafon.pdf';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    }
-
-    else if (cmd === 'sudo hire' || cmd === 'sudo_hire()') {
-        newHistory.push({ type: 'success', content: "ROOT ACCESS GRANTED." });
-        newHistory.push({ type: 'response', content: "Please initiate contract protocol at: marafonmatheus1@gmail.com" });
-    }
-
-    else if (cmd.startsWith('send_message(')) {
-        const match = cmd.match(/send_message\(["'](.+)["']\)/);
-        if (match) {
-            const message = match[1];
-            newHistory.push({ type: 'warning', content: 'Sending packet to server...' });
-            try {
-                const formData = new FormData();
-                formData.append('message', `PYTHON TERMINAL: ${message}`);
-                formData.append('email', 'terminal@python.shell'); 
-                await fetch("https://formspree.io/f/xrbyayjl", { method: "POST", body: formData, headers: { 'Accept': 'application/json' } });
-                newHistory.push({ type: 'success', content: 'True (Message Sent)' });
-            } catch (e) {
-                newHistory.push({ type: 'error', content: 'ConnectionError: Failed.' });
-            }
-        } else {
-            newHistory.push({ type: 'error', content: 'SyntaxError. Try: send_message("Hello")' });
-        }
-    }
-    else if (cmd !== '') {
-        newHistory.push({ type: 'error', content: `NameError: name '${cmd}' is not defined` });
-        newHistory.push({ type: 'system', content: `Tip: Type 'help()' to see commands.` });
-    }
-
-    setHistory(newHistory);
+    setHistory(next);
     setInput('');
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter') {
-      handleCommand(input);
-    }
   };
 
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 50 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.9, y: 50 }}
-          className="fixed inset-0 md:inset-auto md:bottom-32 md:left-8 z-50 md:w-[600px] h-[450px] md:h-[400px] bg-[#0f111a] rounded-xl border border-gray-700 shadow-2xl flex flex-col overflow-hidden font-mono text-sm"
+          role="dialog"
+          aria-label="Terminal"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 24 }}
+          className="fixed inset-x-3 bottom-3 z-50 flex h-[22rem] flex-col overflow-hidden rounded-xl border border-white/15 bg-surface font-mono text-sm shadow-2xl shadow-black/60 md:inset-x-auto md:bottom-6 md:left-6 md:w-[34rem]"
         >
-          <div className="bg-[#1f2233] px-4 py-2 flex items-center justify-between border-b border-gray-700 cursor-move">
-            <div className="flex gap-2">
-              <div onClick={onClose} className="w-3 h-3 rounded-full bg-red-500 hover:bg-red-600 cursor-pointer transition"></div>
-              <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div className="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <div className="text-gray-400 text-xs flex items-center gap-2">
-                <Play size={10} fill="currentColor" /> Python Shell
-            </div>
-            <div className="text-gray-500 text-[10px]">v3.12.1</div>
+          <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
+            <span className="text-xs text-muted">terminal</span>
+            <button onClick={onClose} aria-label="Fechar terminal" className="rounded px-2 text-muted hover:text-fg">✕</button>
           </div>
 
-          <div 
-            className="flex-1 p-4 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 text-gray-300 selection:bg-blue-500/30"
-            onClick={() => inputRef.current?.focus()}
-          >
-            {history.map((line, idx) => (
-              <div key={idx} className="mb-1 break-words font-mono">
-                {line.type === 'user' && <span className="text-blue-400 mr-2">{">>>"}</span>}
-                <span className={`
-                    ${line.type === 'error' ? 'text-red-400' : ''}
-                    ${line.type === 'success' ? 'text-green-400' : ''}
-                    ${line.type === 'warning' ? 'text-yellow-400' : ''}
-                    ${line.type === 'system' ? 'text-gray-500' : ''}
-                    ${line.type === 'response' ? 'text-blue-200' : ''}
-                `}>{line.content}</span>
-              </div>
+          <div className="flex-1 overflow-y-auto p-4" onClick={() => inputRef.current?.focus()}>
+            {history.map((line, i) => (
+              <p key={i} className={`mb-1 whitespace-pre-wrap break-words ${tone[line.type]}`}>{line.content}</p>
             ))}
-            <div className="flex items-center mt-2">
-              <span className="text-blue-400 mr-2">{">>>"}</span>
+            <label className="mt-2 flex items-center gap-2">
+              <span className="text-accent" aria-hidden="true">$</span>
+              <span className="sr-only">Comando</span>
               <input
                 ref={inputRef}
-                type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                onKeyDown={handleKeyDown}
-                className="bg-transparent border-none outline-none flex-1 text-gray-100 caret-blue-400"
+                onKeyDown={(e) => e.key === 'Enter' && run(input)}
+                className="flex-1 border-none bg-transparent text-fg caret-accent outline-none"
                 autoComplete="off"
-                autoFocus
-                placeholder="tente: import cv" // PLACEHOLDER PARA AJUDAR
+                spellCheck="false"
+                placeholder="digite help"
               />
-            </div>
+            </label>
             <div ref={bottomRef} />
           </div>
         </motion.div>
@@ -174,4 +129,5 @@ const Terminal = ({ isOpen, onClose }) => {
   );
 };
 
+Terminal.propTypes = { isOpen: PropTypes.bool.isRequired, onClose: PropTypes.func.isRequired };
 export default Terminal;
