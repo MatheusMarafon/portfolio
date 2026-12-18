@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import Section from '../ui/Section';
 import Button from '../ui/Button';
+import EmailLink from '../ui/EmailLink';
 import { profile, getSocial } from '../../data/profile';
 
 const field =
@@ -41,9 +42,11 @@ const Contact = () => {
           <p className="max-w-md text-lg leading-relaxed text-muted">
             Aberto a conversas sobre vagas e oportunidades de crescimento. Respondo por e-mail.
           </p>
-          <a href={getSocial('email').href} aria-label={getSocial('email').aria} title={getSocial('email').title} className="mt-8 inline-flex items-center gap-3 break-all font-display text-xl text-fg hover:text-accent md:text-2xl">
-            <Mail size={20} aria-hidden="true" className="shrink-0" /> {profile.email}
-          </a>
+          <div className="mt-8">
+            <EmailLink className="inline-flex items-center gap-3 break-all font-display text-xl text-fg hover:text-accent md:text-2xl">
+              <Mail size={20} aria-hidden="true" className="shrink-0" /> {profile.email}
+            </EmailLink>
+          </div>
           <p className="mt-4 flex items-center gap-2 text-sm text-muted">
             <MapPin size={14} aria-hidden="true" /> {profile.location}
           </p>

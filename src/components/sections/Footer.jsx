@@ -1,5 +1,6 @@
 import React from 'react';
 import Container from '../ui/Container';
+import EmailLink from '../ui/EmailLink';
 import { profile, socials } from '../../data/profile';
 
 const Footer = () => (
@@ -8,6 +9,7 @@ const Footer = () => (
       <span>© {new Date().getFullYear()} {profile.name}</span>
       <nav aria-label="Links do rodapé" className="flex items-center gap-6">
         {socials.map((s) => {
+          if (s.id === 'email') return <EmailLink key={s.id} className="hover:text-fg">{s.label}</EmailLink>;
           const external = /^https?:/.test(s.href);
           return (
             <a

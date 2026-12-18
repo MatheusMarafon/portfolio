@@ -2,6 +2,7 @@ import React from 'react';
 import { Download, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import Container from '../ui/Container';
 import Button from '../ui/Button';
+import EmailLink from '../ui/EmailLink';
 import { profile, socials } from '../../data/profile';
 
 const icons = { github: Github, linkedin: Linkedin, email: Mail };
@@ -33,6 +34,9 @@ const Hero = () => (
             </Button>
             {socials.map((s) => {
               const Icon = icons[s.id];
+              if (s.id === 'email') {
+                return <EmailLink key={s.id} as="button"><Icon size={18} aria-hidden="true" /></EmailLink>;
+              }
               return (
                 <Button key={s.id} href={s.href} variant="icon" aria-label={s.aria} title={s.title}>
                   <Icon size={18} aria-hidden="true" />

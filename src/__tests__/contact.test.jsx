@@ -1,7 +1,7 @@
 import React from 'react';
 import { readFileSync } from 'node:fs';
-import { describe, it, expect } from 'vitest';
-import { render } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import App from '../App';
 import { profile, socials } from '../data/profile';
 import { chatbot } from '../data/chatbot';
@@ -56,5 +56,15 @@ describe('links de contato', () => {
     const answer = chatbot.options.find((o) => o.label === 'Contato').answer;
     expect(answer).toContain(profile.email);
     expect(answer).toContain(profile.linkedin);
+  });
+
+  it('clicar no ícone de e-mail copia o endereço e avisa o visitante', async () => {
+    const writeText = vi.fn().mockResolvedValue();
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    const { container } = render(<App />);
+    const icon = container.querySelector(`#top a[href="mailto:${profile.email}"]`);
+    fireEvent.click(icon);
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(profile.email));
+    await waitFor(() => expect(screen.getAllByText('E-mail copiado').length).toBeGreaterThan(0));
   });
 });
