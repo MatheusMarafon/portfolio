@@ -1,50 +1,53 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Nav from './components/Nav';
-import Hero from './components/Hero';
-import Timeline from './components/Timeline';
-import Projects from './components/Projects';
-import Education from './components/Education';
-import Contact from './components/Contact';
-import { LanguageProvider } from './context/LanguageContext';
+import Hero from './components/sections/Hero';
+import About from './components/sections/About';
+import Skills from './components/sections/Skills';
+import Projects from './components/sections/Projects';
+import Experience from './components/sections/Experience';
+import Contact from './components/sections/Contact';
+import Footer from './components/sections/Footer';
 
-// Chat e terminal carregam sob demanda, sem bloquear o primeiro render
+// Chat e terminal são extras: carregam sob demanda, fora do caminho crítico
 const Chatbot = lazy(() => import('./components/Chatbot'));
 const Terminal = lazy(() => import('./components/Terminal'));
 
-function App() {
-  const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+const App = () => {
+  const [terminalOpen, setTerminalOpen] = useState(false);
+  const [extrasReady, setExtrasReady] = useState(false);
+
+  // O chat só carrega depois que a página ficou ociosa
+  useEffect(() => {
+    const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 2000));
+    const cancel = window.cancelIdleCallback || clearTimeout;
+    const id = idle(() => setExtrasReady(true), { timeout: 4000 });
+    return () => cancel(id);
+  }, []);
 
   return (
-    <LanguageProvider>
-      <a href="#projetos" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-accent focus:text-ink focus:px-3 focus:py-2 focus:rounded">
-        Skip
+    <>
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-bg"
+      >
+        Pular para o conteúdo
       </a>
-      <Nav toggleTerminal={() => setIsTerminalOpen((o) => !o)} />
-      <main className="relative z-10">
+      <Nav onToggleTerminal={() => setTerminalOpen((o) => !o)} />
+      <main id="conteudo">
         <Hero />
-        <Timeline />
+        <About />
+        <Skills />
         <Projects />
-        <Education />
+        <Experience />
         <Contact />
       </main>
-      <footer className="relative z-10 max-w-6xl mx-auto px-6 py-12 mt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
-        <span>© {new Date().getFullYear()} Matheus Marafon</span>
-        <span className="flex items-center gap-6">
-          <a href="https://github.com/MatheusMarafon" target="_blank" rel="noopener noreferrer" className="hover:text-paper transition-colors">GitHub</a>
-          <a href="mailto:marafonmatheus1@gmail.com" className="hover:text-paper transition-colors">Email</a>
-          <a href="#top" className="hover:text-paper transition-colors">↑</a>
-        </span>
-      </footer>
+      <Footer />
       <Suspense fallback={null}>
-        <Chatbot />
+        {extrasReady && <Chatbot />}
+        {terminalOpen && <Terminal isOpen={terminalOpen} onClose={() => setTerminalOpen(false)} />}
       </Suspense>
-      {isTerminalOpen && (
-        <Suspense fallback={null}>
-          <Terminal isOpen={isTerminalOpen} onClose={() => setIsTerminalOpen(false)} />
-        </Suspense>
-      )}
-    </LanguageProvider>
+    </>
   );
-}
+};
 
 export default App;
