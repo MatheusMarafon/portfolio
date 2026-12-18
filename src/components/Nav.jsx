@@ -19,8 +19,17 @@ const Nav = ({ onToggleTerminal }) => {
     <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-bg/80 backdrop-blur-md">
       <Container>
         <nav aria-label="Principal" className="flex h-16 items-center justify-between gap-4">
-          <a href="#top" className="font-display text-lg text-fg">
-            Matheus <span className="text-gradient">Marafon</span>
+          <a href="#top" className="flex items-center gap-3 font-display text-lg text-fg">
+            <img
+              src={`${import.meta.env.BASE_URL}avatar-sm.png`}
+              alt=""
+              width="36"
+              height="36"
+              className="h-9 w-9 rounded-full ring-1 ring-accent/50"
+            />
+            <span>
+              Matheus <span className="text-gradient">Marafon</span>
+            </span>
           </a>
 
           <ul className="hidden items-center gap-8 text-sm text-muted md:flex">
