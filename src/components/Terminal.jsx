@@ -107,11 +107,11 @@ const Terminal = ({ isOpen, onClose }) => {
             {history.map((line, i) => (
               <p key={i} className={`mb-1 whitespace-pre-wrap break-words ${tone[line.type]}`}>{line.content}</p>
             ))}
-            <label className="mt-2 flex items-center gap-2">
+            <div className="mt-2 flex items-center gap-2">
               <span className="text-accent" aria-hidden="true">$</span>
-              <span className="sr-only">Comando</span>
               <input
                 ref={inputRef}
+                aria-label="Comando"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && run(input)}
@@ -120,7 +120,7 @@ const Terminal = ({ isOpen, onClose }) => {
                 spellCheck="false"
                 placeholder="digite help"
               />
-            </label>
+            </div>
             <div ref={bottomRef} />
           </div>
         </motion.div>
