@@ -22,8 +22,18 @@ describe('App', () => {
     featuredProjects.forEach((p) => expect(screen.getByRole('heading', { level: 3, name: p.title })).toBeTruthy());
   });
 
-  it('não exibe LinkedIn enquanto não houver URL', () => {
-    render(<App />);
-    if (profile.linkedin === null) expect(screen.queryByLabelText('LinkedIn')).toBeNull();
+  it('exibe o LinkedIn no topo, no contato e no rodapé, com rel seguro', () => {
+    const { container } = render(<App />);
+    const links = [...container.querySelectorAll(`a[href="${profile.linkedin}"]`)];
+    expect(links.length).toBe(3);
+    links.forEach((a) => {
+      expect(a.getAttribute('target')).toBe('_blank');
+      expect(a.getAttribute('rel')).toBe('noopener noreferrer');
+    });
+  });
+
+  it('não menciona projetos removidos', () => {
+    const { container } = render(<App />);
+    expect(container.textContent).not.toMatch(/CCEE|Extrator de faturas/i);
   });
 });

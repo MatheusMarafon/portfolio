@@ -20,7 +20,7 @@ const INTRO = [
   { type: 'response', content: '  skills         tecnologias' },
   { type: 'response', content: '  projects       destaques' },
   { type: 'response', content: '  cv             baixar currículo' },
-  { type: 'response', content: '  contact        e-mail e GitHub' },
+  { type: 'response', content: '  contact        e-mail, GitHub e LinkedIn' },
   { type: 'response', content: '  clear          limpar a tela' },
 ];
 
@@ -78,6 +78,7 @@ const Terminal = ({ isOpen, onClose }) => {
       case 'contact':
         out('response', `E-mail:  ${profile.email}`);
         out('response', `GitHub:  ${profile.github}`);
+        out('response', `LinkedIn: ${profile.linkedin}`);
         break;
       default:
         out('error', `comando não encontrado: ${cmd}`);

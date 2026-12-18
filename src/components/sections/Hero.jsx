@@ -30,9 +30,7 @@ const Hero = () => (
               <Download size={16} aria-hidden="true" /> Currículo
             </Button>
             <Button href={profile.github} variant="icon" aria-label="GitHub"><Github size={18} aria-hidden="true" /></Button>
-            {profile.linkedin && (
-              <Button href={profile.linkedin} variant="icon" aria-label="LinkedIn"><Linkedin size={18} aria-hidden="true" /></Button>
-            )}
+            <Button href={profile.linkedin} variant="icon" aria-label="LinkedIn"><Linkedin size={18} aria-hidden="true" /></Button>
             <Button href={`mailto:${profile.email}`} variant="icon" aria-label="Enviar e-mail"><Mail size={18} aria-hidden="true" /></Button>
           </div>
         </div>

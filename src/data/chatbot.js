@@ -15,11 +15,11 @@ export const chatbot = {
     },
     {
       label: 'Projetos',
-      answer: 'Os destaques são VeTech (TCC), PetConnect e Mapa Mental IA. Veja a seção Projetos para links e detalhes.',
+      answer: 'Os destaques são VeTech (TCC, em coautoria) e dois projetos próprios que idealizei e desenvolvi: PetConnect e Mapa Mental IA. Veja a seção Projetos para links e detalhes.',
     },
     {
       label: 'Contato',
-      answer: `O caminho mais rápido é o e-mail ${profile.email} ou o formulário da seção Contato.`,
+      answer: `O caminho mais rápido é o e-mail ${profile.email}, o formulário da seção Contato ou o LinkedIn: ${profile.linkedin}`,
     },
   ],
 };

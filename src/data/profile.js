@@ -7,8 +7,7 @@ export const profile = {
   location: 'Campinas, SP · Brasil',
   email: 'marafonmatheus1@gmail.com',
   github: 'https://github.com/MatheusMarafon',
-  // TODO(pendência): informar a URL do LinkedIn. Enquanto for null, o link não aparece.
-  linkedin: null,
+  linkedin: 'https://www.linkedin.com/in/matheus-ribeiro-marafon-220953286/',
   formEndpoint: 'https://formspree.io/f/xrbyayjl',
   siteUrl: 'https://matheusmarafon.github.io/portfolio/',
   cvPath: 'assets/curriculo-matheus-marafon.pdf',

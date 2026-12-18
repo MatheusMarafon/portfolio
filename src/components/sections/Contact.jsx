@@ -49,7 +49,7 @@ const Contact = () => {
           </p>
           <div className="mt-6 flex gap-3">
             <Button href={profile.github} variant="secondary"><Github size={16} aria-hidden="true" /> GitHub</Button>
-            {profile.linkedin && <Button href={profile.linkedin} variant="secondary"><Linkedin size={16} aria-hidden="true" /> LinkedIn</Button>}
+            <Button href={profile.linkedin} variant="secondary"><Linkedin size={16} aria-hidden="true" /> LinkedIn</Button>
           </div>
         </div>
 

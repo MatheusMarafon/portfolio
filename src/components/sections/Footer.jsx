@@ -8,7 +8,7 @@ const Footer = () => (
       <span>© {new Date().getFullYear()} {profile.name}</span>
       <nav aria-label="Links do rodapé" className="flex items-center gap-6">
         <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-fg">GitHub</a>
-        {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-fg">LinkedIn</a>}
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-fg">LinkedIn</a>
         <a href={`mailto:${profile.email}`} className="hover:text-fg">E-mail</a>
         <a href="#top" className="hover:text-fg">Voltar ao topo</a>
       </nav>

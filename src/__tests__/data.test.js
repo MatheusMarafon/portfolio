@@ -36,7 +36,8 @@ describe('perfil', () => {
     expect(isUrl(profile.github)).toBe(true);
   });
 
-  it('LinkedIn é null ou URL https', () => {
-    expect(profile.linkedin === null || isUrl(profile.linkedin)).toBe(true);
+  it('tem LinkedIn válido', () => {
+    expect(isUrl(profile.linkedin)).toBe(true);
+    expect(profile.linkedin).toContain('linkedin.com/in/');
   });
 });
