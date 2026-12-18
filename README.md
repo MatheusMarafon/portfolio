@@ -24,7 +24,7 @@ Todo o texto vive em `src/data/`; os componentes só renderizam.
 | `experience.js` | experiência, formação, certificados, trilhas |
 | `chatbot.js` | opções e respostas do chat |
 
-Campos `null` (como `linkedin`, `result` ou `image`) não aparecem no site. Veja `PENDENCIAS.md` para o que falta preencher.
+Campos `null` (como `linkedin`, `result` ou `image`) não aparecem no site.
 
 ## Estrutura
 ```
