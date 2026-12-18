@@ -10,3 +10,6 @@ import { afterEach } from 'vitest';
 import { cleanup } from '@testing-library/react';
 
 afterEach(cleanup);
+
+// jsdom não implementa scrollIntoView
+window.HTMLElement.prototype.scrollIntoView = function scrollIntoView() {};
