@@ -22,3 +22,31 @@ export const profile = {
     { label: 'Formação', title: 'Engenharia de Software', sub: 'PUC-Campinas · reta final' },
   ],
 };
+
+// Links de contato: única fonte para topo, contato, rodapé e menu.
+// `label` é o texto curto; `aria` e `title` descrevem o destino para leitores de tela e tooltip.
+export const socials = [
+  {
+    id: 'github',
+    label: 'GitHub',
+    href: profile.github,
+    aria: `Abrir o perfil de ${profile.name} no GitHub (nova aba)`,
+    title: 'GitHub',
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    href: profile.linkedin,
+    aria: `Abrir o perfil de ${profile.name} no LinkedIn (nova aba)`,
+    title: 'LinkedIn',
+  },
+  {
+    id: 'email',
+    label: 'E-mail',
+    href: `mailto:${profile.email}`,
+    aria: `Enviar e-mail para ${profile.email}`,
+    title: profile.email,
+  },
+];
+
+export const getSocial = (id) => socials.find((s) => s.id === id);

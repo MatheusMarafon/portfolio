@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Menu, X, Terminal as TerminalIcon } from 'lucide-react';
 import Container from './ui/Container';
-import { profile } from '../data/profile';
+import { profile, getSocial } from '../data/profile';
 
 const links = [
   { href: '#sobre', label: 'Sobre' },
@@ -67,7 +67,7 @@ const Nav = ({ onToggleTerminal }) => {
             </li>
           ))}
           <li>
-            <a href={`mailto:${profile.email}`} className="block py-3 text-accent">{profile.email}</a>
+            <a href={getSocial('email').href} className="block py-3 text-accent">{profile.email}</a>
           </li>
         </ul>
       )}

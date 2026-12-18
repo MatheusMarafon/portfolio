@@ -2,7 +2,9 @@ import React from 'react';
 import { Download, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import Container from '../ui/Container';
 import Button from '../ui/Button';
-import { profile } from '../../data/profile';
+import { profile, socials } from '../../data/profile';
+
+const icons = { github: Github, linkedin: Linkedin, email: Mail };
 
 const Hero = () => (
   <section id="top" aria-labelledby="hero-title" className="pb-16 pt-32 md:pb-24 md:pt-40">
@@ -29,9 +31,14 @@ const Hero = () => (
             <Button href={`${import.meta.env.BASE_URL}${profile.cvPath}`} variant="secondary" download>
               <Download size={16} aria-hidden="true" /> Currículo
             </Button>
-            <Button href={profile.github} variant="icon" aria-label="GitHub"><Github size={18} aria-hidden="true" /></Button>
-            <Button href={profile.linkedin} variant="icon" aria-label="LinkedIn"><Linkedin size={18} aria-hidden="true" /></Button>
-            <Button href={`mailto:${profile.email}`} variant="icon" aria-label="Enviar e-mail"><Mail size={18} aria-hidden="true" /></Button>
+            {socials.map((s) => {
+              const Icon = icons[s.id];
+              return (
+                <Button key={s.id} href={s.href} variant="icon" aria-label={s.aria} title={s.title}>
+                  <Icon size={18} aria-hidden="true" />
+                </Button>
+              );
+            })}
           </div>
         </div>
 

@@ -19,7 +19,7 @@ export const chatbot = {
     },
     {
       label: 'Contato',
-      answer: `O caminho mais rápido é o e-mail ${profile.email}, o formulário da seção Contato ou o LinkedIn: ${profile.linkedin}`,
+      answer: `O caminho mais rápido é o e-mail ${profile.email}. Também dá para usar o formulário da seção Contato ou chamar no LinkedIn: ${profile.linkedin}`,
     },
   ],
 };

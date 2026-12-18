@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import Section from '../ui/Section';
 import Button from '../ui/Button';
-import { profile } from '../../data/profile';
+import { profile, getSocial } from '../../data/profile';
 
 const field =
   'w-full rounded-lg border border-white/20 bg-transparent px-4 py-3 text-fg placeholder:text-muted/70 outline-none transition-colors focus:border-sky';
@@ -41,15 +41,19 @@ const Contact = () => {
           <p className="max-w-md text-lg leading-relaxed text-muted">
             Aberto a conversas sobre vagas e oportunidades de crescimento. Respondo por e-mail.
           </p>
-          <a href={`mailto:${profile.email}`} className="mt-8 inline-flex items-center gap-3 break-all font-display text-xl text-fg hover:text-accent md:text-2xl">
+          <a href={getSocial('email').href} aria-label={getSocial('email').aria} title={getSocial('email').title} className="mt-8 inline-flex items-center gap-3 break-all font-display text-xl text-fg hover:text-accent md:text-2xl">
             <Mail size={20} aria-hidden="true" className="shrink-0" /> {profile.email}
           </a>
           <p className="mt-4 flex items-center gap-2 text-sm text-muted">
             <MapPin size={14} aria-hidden="true" /> {profile.location}
           </p>
           <div className="mt-6 flex gap-3">
-            <Button href={profile.github} variant="secondary"><Github size={16} aria-hidden="true" /> GitHub</Button>
-            <Button href={profile.linkedin} variant="secondary"><Linkedin size={16} aria-hidden="true" /> LinkedIn</Button>
+            <Button href={getSocial('github').href} variant="secondary" aria-label={getSocial('github').aria} title={getSocial('github').title}>
+              <Github size={16} aria-hidden="true" /> GitHub
+            </Button>
+            <Button href={getSocial('linkedin').href} variant="secondary" aria-label={getSocial('linkedin').aria} title={getSocial('linkedin').title}>
+              <Linkedin size={16} aria-hidden="true" /> LinkedIn
+            </Button>
           </div>
         </div>
 
