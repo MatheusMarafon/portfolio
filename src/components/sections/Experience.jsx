@@ -19,6 +19,12 @@ const Experience = () => (
           <h3 className="mt-1 font-display text-xl text-fg md:text-2xl">{item.title}</h3>
           <p className="mt-1 text-sm text-muted">{item.place}</p>
           <p className="mt-3 max-w-2xl leading-relaxed text-muted">{item.description}</p>
+          {item.highlights && (
+            <ul className="mt-3 max-w-2xl list-disc space-y-1.5 pl-5 leading-relaxed text-muted marker:text-accent">
+              {item.highlights.map((h) => <li key={h}>{h}</li>)}
+            </ul>
+          )}
+          {item.stack && <p className="mt-3 font-mono text-xs text-muted">{item.stack.join(' · ')}</p>}
         </li>
       ))}
       <li className="relative pl-8">

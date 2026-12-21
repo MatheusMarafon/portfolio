@@ -12,6 +12,13 @@ export const experience = [
     place: 'Empresa do setor de energia',
     description:
       'Corrijo bugs e desenvolvo novas funcionalidades no sistema interno de operações da empresa.',
+    highlights: [
+      'Dashboards configuráveis para usuários internos e clientes, com cards que podem ser organizados e compartilhados.',
+      'Demandas, módulo que propus para centralizar ideias, bugs e melhorias.',
+      'Módulos usados pela área de comercialização.',
+      'Automação em VBA da manutenção de um banco de dados, antes feita manualmente.',
+    ],
+    stack: ['Django', 'PostgreSQL', 'JavaScript'],
   },
 ];
 
