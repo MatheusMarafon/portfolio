@@ -15,7 +15,7 @@ export const chatbot = {
     },
     {
       label: 'Projetos',
-      answer: 'Os destaques são VeTech (TCC, em coautoria) e dois projetos próprios que idealizei e desenvolvi: PetConnect e Mapa Mental IA. Veja a seção Projetos para links e detalhes.',
+      answer: 'Os destaques são VeTech (TCC, em coautoria) e PetConnect, projeto próprio que idealizei e desenvolvi. Veja a seção Projetos para links e detalhes.',
     },
     {
       label: 'Contato',

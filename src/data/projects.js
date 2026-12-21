@@ -26,18 +26,6 @@ export const featuredProjects = [
     repo: 'https://github.com/MatheusMarafon/PetConnect',
     live: 'https://pet-connect-nu.vercel.app',
   },
-  {
-    id: 'mapa-mental-ia',
-    title: 'Mapa Mental IA',
-    kind: 'Projeto próprio · ferramenta de estudo',
-    problem: 'Gera mapas mentais visuais a partir de um texto, usando a API do Gemini.',
-    contribution: 'Projeto próprio: idealizei e desenvolvi a ferramenta, incluindo a integração com a API do Gemini que transforma o texto em mapa mental.',
-    stack: ['JavaScript', 'Gemini API'],
-    result: null,
-    image: null,
-    repo: 'https://github.com/MatheusMarafon/mapa-mental-ia',
-    live: 'https://mapa-mental-ia.vercel.app',
-  },
 ];
 
 export const otherProjects = [
@@ -54,5 +42,12 @@ export const otherProjects = [
     summary: 'Estudo prático de pipelines ETL, modelagem, orquestração e nuvem.',
     stack: ['Python', 'Jupyter'],
     repo: 'https://github.com/MatheusMarafon/data-engineering-roadmap',
+  },
+  {
+    id: 'mapa-mental-ia',
+    title: 'Mapa Mental IA',
+    summary: 'Gerador de mapas mentais com a API do Gemini. Projeto próprio, descontinuado.',
+    stack: ['JavaScript', 'Gemini API'],
+    repo: 'https://github.com/MatheusMarafon/mapa-mental-ia',
   },
 ];

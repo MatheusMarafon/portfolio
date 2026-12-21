@@ -62,7 +62,7 @@ const Terminal = ({ isOpen, onClose }) => {
         skillGroups.forEach((g) => out('response', `${g.title.padEnd(22)} ${g.items.join(', ')}`));
         break;
       case 'projects':
-        out('response', 'VeTech · PetConnect · Mapa Mental IA');
+        out('response', 'VeTech · PetConnect');
         out('system', 'Detalhes na seção Projetos da página.');
         break;
       case 'cv': {
