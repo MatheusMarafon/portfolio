@@ -50,4 +50,11 @@ export const otherProjects = [
     stack: ['JavaScript', 'Gemini API'],
     repo: 'https://github.com/MatheusMarafon/mapa-mental-ia',
   },
+  {
+    id: 'central-de-chamados',
+    title: 'Central de Chamados',
+    summary: 'Aplicação cliente-servidor por TCP para abrir e acompanhar chamados, com vários clientes simultâneos. Projeto acadêmico.',
+    stack: ['Java', 'Sockets TCP', 'Threads'],
+    repo: 'https://github.com/MatheusMarafon/central-de-chamados',
+  },
 ];
